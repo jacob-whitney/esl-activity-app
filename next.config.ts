@@ -5,7 +5,7 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
   : undefined;
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: [`http://${process.env.HOST_IP}:3000`],
+  allowedDevOrigins: [`${process.env.HOST_IP}`],
   images: {
     remotePatterns: supabaseHostname
       ? [
