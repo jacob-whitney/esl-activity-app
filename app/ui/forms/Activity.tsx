@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { createClient } from '@/lib/supabase/client';
 import { MAX_ATTACHMENT_BYTES } from '@/lib/activities';
 import type { Activity, Category, NewAttachmentInput } from '@/lib/activities';
+import { validateCategory } from '@/lib/validateCategories';
 
 // Supabase Storage bucket for uploaded images and attachments (public bucket assumed)
 const STORAGE_BUCKET = 'activities';
@@ -46,6 +47,7 @@ export default function ActivityForm({ activity, categories }: Props) {
   const [categoryIds, setCategoryIds] = useState<string[]>(activity?.categories.map((c) => c.id) ?? []);
   const [newCategories, setNewCategories] = useState<string[]>([]);
   const [categoryInput, setCategoryInput] = useState('');
+  const [categoryError, setCategoryError] = useState<string | null>(null);
 
   // attachments
   const [existingAttachments, setExistingAttachments] = useState(activity?.attachments ?? []);
@@ -71,11 +73,17 @@ export default function ActivityForm({ activity, categories }: Props) {
 
     const existing = categories.find((c) => c.name.toLowerCase() === name.toLowerCase());
     if (existing) {
-      // Already exists: just select it instead of creating a duplicate
       setCategoryIds((prev) => (prev.includes(existing.id) ? prev : [...prev, existing.id]));
     } else if (!newCategories.some((n) => n.toLowerCase() === name.toLowerCase())) {
-      setNewCategories((prev) => [...prev, name]);
+      const result = validateCategory(name);
+      if (!result.ok) {
+        setCategoryError(result.error);
+        return; // keep the text in the input so the user can fix it
+      }
+      setNewCategories((prev) => [...prev, result.value]);
     }
+
+    setCategoryError(null);
     setCategoryInput('');
   };
 
@@ -258,13 +266,18 @@ export default function ActivityForm({ activity, categories }: Props) {
                 className={inputClass}
                 type="text"
                 aria-label="New category name"
+                aria-invalid={Boolean(categoryError)}
+                aria-describedby={categoryError ? 'category-error' : undefined}
                 placeholder="Add a new category"
                 maxLength={60}
                 value={categoryInput}
-                onChange={(e) => setCategoryInput(e.target.value)}
+                onChange={(e) => {
+                  setCategoryInput(e.target.value);
+                  if (categoryError) setCategoryError(null); // clear as soon as they edit
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
-                    e.preventDefault(); // don't submit the whole form
+                    e.preventDefault();
                     addCategory();
                   }
                 }}
@@ -277,6 +290,13 @@ export default function ActivityForm({ activity, categories }: Props) {
               >
                 Add
               </button>
+            </div>
+            <div aria-live="polite" className="min-h-5">
+              {categoryError && (
+                <p id="category-error" className="mt-1 text-xs text-destructive">
+                  {categoryError}
+                </p>
+              )}
             </div>
           </fieldset>
 
