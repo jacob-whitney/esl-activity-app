@@ -2,12 +2,12 @@ import PageTitle from '@/app/ui/PageTitle';
 import { ChevronRightIcon } from '@heroicons/react/24/solid';
 import ActivityForm from '@/app/ui/forms/Activity';
 import { createClient } from '@/lib/supabase/server';
-import { fetchCategories } from '@/lib/categories';
+import { getCategories } from '@/lib/categories';
 
 export default async function CreateActivityPage() {
   const supabase = await createClient();
 
-  const categories = await fetchCategories(supabase);
+  const categories = await getCategories(supabase);
 
   return (
     <div className="container mx-auto px-4 py-8">
