@@ -31,21 +31,21 @@ const alertConfig = {
     title: 'Warning',
     variant: 'default' as const,
     className:
-      'border-yellow-500/50 text-yellow-700 dark:text-yellow-400 [&>svg]:text-yellow-600',
+      'border-warning-500/50 text-warning-700 dark:text-warning-400 [&>svg]:text-warning-600',
   },
   info: {
     icon: InformationCircleIcon,
     title: 'Notice',
     variant: 'default' as const,
     className:
-      'border-blue-500/50 text-blue-700 dark:text-blue-400 [&>svg]:text-blue-600',
+      'border-primary-500/50 text-primary-700 dark:text-primary-400 [&>svg]:text-primary-600',
   },
   success: {
     icon: CheckCircleIcon,
     title: 'Success',
     variant: 'default' as const,
     className:
-      'border-green-500/50 text-green-700 dark:text-green-400 [&>svg]:text-green-600',
+      'border-success-500/50 text-success-700 dark:text-success-400 [&>svg]:text-success-600',
   },
 };
 
