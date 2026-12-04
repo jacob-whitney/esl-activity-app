@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { PencilIcon } from "@heroicons/react/20/solid";
-import DeleteActivityButton from "@/app/ui/DeleteActivityButton";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "cn";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { PencilIcon } from '@heroicons/react/20/solid';
+import DeleteActivityButton from '@/app/ui/DeleteActivityButton';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from 'cn';
 
 export default function ActivityActions({
   id,

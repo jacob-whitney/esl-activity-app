@@ -1,7 +1,7 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-export const STORAGE_BUCKET = "activities";
+export const STORAGE_BUCKET = 'activities';
 
 /**
  * Extracts the object path (e.g. "images/abc-photo.png") from a public URL like

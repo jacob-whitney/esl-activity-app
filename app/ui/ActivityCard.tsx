@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { ArrowRightIcon, PencilIcon } from "@heroicons/react/20/solid";
-import type { Activity } from "@/lib/activities";
-import DeleteActivityButton from "@/app/ui/DeleteActivityButton";
-import { buttonVariants } from "@/components/ui/button";
-import { resolveImageSrc } from "@/lib/storage";
-import { cn } from "cn";
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { ArrowRightIcon, PencilIcon } from '@heroicons/react/20/solid';
+import type { Activity } from '@/lib/activities';
+import DeleteActivityButton from '@/app/ui/DeleteActivityButton';
+import { buttonVariants } from '@/components/ui/button';
+import { resolveImageSrc } from '@/lib/storage';
+import { cn } from 'cn';
 
 const MAX_DESC_LENGTH = 150;
 

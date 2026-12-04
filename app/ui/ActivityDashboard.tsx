@@ -1,6 +1,6 @@
-import { createClient } from "@/lib/supabase/server";
-import { getActivities, getAssignedActivityIds } from "@/lib/activities";
-import ActivityCard from "@/app/ui/ActivityCard";
+import { createClient } from '@/lib/supabase/server';
+import { getActivities, getAssignedActivityIds } from '@/lib/activities';
+import ActivityCard from '@/app/ui/ActivityCard';
 
 export default async function ActivityDashboard({
   filter = "all",

@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
-import { randomUUID } from "crypto";
-import { createClient } from "@/lib/supabase/server";
+import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'crypto';
+import { createClient } from '@/lib/supabase/server';
 import {
   slugify,
   syncActivityRelations,
   type ActivityWriteBody,
-} from "@/lib/activities";
+} from '@/lib/activities';
 
 // POST - Create an activity assigned to the signed-in user with its categories and attachments
 export async function POST(request: NextRequest) {

@@ -1,13 +1,13 @@
-import { createClient } from "@/lib/supabase/server";
-import { getActivity, getAssignedActivityIds } from "@/lib/activities";
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import { DocumentIcon } from "@heroicons/react/24/outline";
-import PageTitle from "@/app/ui/PageTitle";
-import { ChevronRightIcon } from "@heroicons/react/24/solid";
-import { resolveImageSrc, resolveAttachmentUrl } from "@/lib/storage";
-import ActivityActions from "@/app/ui/ActivityActions";
+import { createClient } from '@/lib/supabase/server';
+import { getActivity, getAssignedActivityIds } from '@/lib/activities';
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { DocumentIcon } from '@heroicons/react/24/outline';
+import PageTitle from '@/app/ui/PageTitle';
+import { ChevronRightIcon } from '@heroicons/react/24/solid';
+import { resolveImageSrc, resolveAttachmentUrl } from '@/lib/storage';
+import ActivityActions from '@/app/ui/ActivityActions';
 
 interface PageProps {
   params: Promise<{ id: string }>;

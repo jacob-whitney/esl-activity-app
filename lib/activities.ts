@@ -1,5 +1,5 @@
-import { randomUUID } from "crypto";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { randomUUID } from 'crypto';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 // Limit number of bytes in attachment storage a user can upload
 export const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;

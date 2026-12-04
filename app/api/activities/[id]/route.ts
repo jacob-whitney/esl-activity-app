@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { syncActivityRelations, type ActivityWriteBody } from "@/lib/activities";
-import { removeStorageFiles } from "@/lib/storage";
+import { NextRequest, NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
+import { syncActivityRelations, type ActivityWriteBody } from '@/lib/activities';
+import { removeStorageFiles } from '@/lib/storage';
 
 // PATCH - Update activity & sync categories, assignments, attachments
 export async function PATCH(
