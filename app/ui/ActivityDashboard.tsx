@@ -10,8 +10,10 @@ export default async function ActivityDashboard({
   query?: string;
 }) {
   const supabase = await createClient();
-  const activities = await getActivities(supabase);
-  const assignedIds = await getAssignedActivityIds(supabase);
+  const [activities, assignedIds] = await Promise.all([
+    getActivities(supabase),
+    getAssignedActivityIds(supabase),
+  ]);
 
   // Apply the filter
   let visibleActivities = activities;
