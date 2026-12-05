@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/client';
 import { MAX_ATTACHMENT_BYTES } from '@/lib/activities';
 import type { Activity, Category, NewAttachmentInput } from '@/lib/activities';
 import { validateCategory } from '@/lib/validateCategories';
+import AlertBar, { type AlertMessage } from '@/app/ui/AlertBar';
 
 // Supabase Storage bucket for uploaded images and attachments (public bucket assumed)
 const STORAGE_BUCKET = 'activities';
@@ -55,7 +56,7 @@ export default function ActivityForm({ activity, categories }: Props) {
   const [newFiles, setNewFiles] = useState<File[]>([]);
 
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [alerts, setAlerts] = useState<AlertMessage[]>([]);
 
   const existingBytes = existingAttachments.reduce((sum, a) => sum + a.size_bytes, 0);
   const newBytes = newFiles.reduce((sum, f) => sum + f.size, 0);
@@ -97,7 +98,7 @@ export default function ActivityForm({ activity, categories }: Props) {
     if (overLimit) return;
 
     setSubmitting(true);
-    setError(null);
+    setAlerts([]);
 
     try {
       let imageSrc: string | undefined;
@@ -137,7 +138,11 @@ export default function ActivityForm({ activity, categories }: Props) {
       router.push('/dashboard');
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
+      setAlerts([{
+        id: crypto.randomUUID(),
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Something went wrong'
+      }]);
       setSubmitting(false);
     }
   }
@@ -375,9 +380,7 @@ export default function ActivityForm({ activity, categories }: Props) {
             <ArrowRightIcon className="ml-auto h-5 w-5" />
           </Button>
 
-          <div className="flex min-h-8 items-end space-x-1" aria-live="polite">
-            {error && <p className="text-xs text-destructive">{error}</p>}
-          </div>
+          <AlertBar alerts={alerts} />
         </div>
       </div>
     </form>
