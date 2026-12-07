@@ -43,6 +43,7 @@ export default function ActivityForm({ activity, categories }: Props) {
   const [description, setDescription] = useState(activity?.description ?? '');
   const [imageAlt, setImageAlt] = useState(activity?.image_alt ?? '');
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [removeImage, setRemoveImage] = useState(false);
 
   // relations
   const [categoryIds, setCategoryIds] = useState<string[]>(activity?.categories.map((c) => c.id) ?? []);
@@ -63,7 +64,13 @@ export default function ActivityForm({ activity, categories }: Props) {
   const totalBytes = existingBytes + newBytes;
   const overLimit = totalBytes > MAX_ATTACHMENT_BYTES;
 
-  const featuredImageName = imageFile?.name ?? activity?.image_src?.split('/').pop() ?? null;
+  const existingImageName = removeImage ? null : (activity?.image_src?.split('/').pop() ?? null);
+  const featuredImageName = imageFile?.name ?? existingImageName;
+  const removeFeaturedImage = () => {
+    setImageFile(null);
+    setImageAlt('');
+    setRemoveImage(true);
+  }
 
   const toggle = (list: string[], value: string) =>
     list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
@@ -120,7 +127,7 @@ export default function ActivityForm({ activity, categories }: Props) {
         newCategoryNames: newCategories,
         removedAttachmentIds,
         newAttachments,
-        ...(imageSrc ? { imageSrc } : {}),
+        ...(imageSrc ? { imageSrc } : removeImage ? { imageSrc: null } : {}),
       };
 
       const res = await fetch(
@@ -175,6 +182,14 @@ export default function ActivityForm({ activity, categories }: Props) {
                 onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
               />
             </label>
+            <button
+              type="button"
+              aria-label="Remove featured image"
+              className="text-xs text-destructive hover:underline"
+              onClick={removeFeaturedImage}
+            >
+              Remove
+            </button>
           </div>
 
           {/* Image alt text (activities.image_alt) */}

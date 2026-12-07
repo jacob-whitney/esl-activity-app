@@ -31,7 +31,7 @@ export default async function ActivityPage({ params }: PageProps) {
         <div className="relative h-64 w-full rounded-xl overflow-hidden">
           <Image
             src={resolveImageSrc(activity.image_src)}
-            alt={activity.image_alt}
+            alt={activity.image_src ? activity.image_alt : 'Placeholder image'}
             fill
             className="object-cover"
             sizes="624px"

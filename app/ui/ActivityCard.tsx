@@ -38,7 +38,7 @@ export default function ActivityCard({
           <div className="relative h-40 overflow-hidden rounded-lg m-2 grow">
             <Image
               src={resolveImageSrc(activity.image_src)}
-              alt={activity.image_alt}
+              alt={activity.image_src ? activity.image_alt : 'Placeholder image'}
               fill
               className="object-cover"
               sizes="256px"
